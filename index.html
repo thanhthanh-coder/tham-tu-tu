@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Học Tập - Thám Tử Tư</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Mali:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f6f0e6;
+            background-image: radial-gradient(#e0d6c3 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        .font-handwriting {
+            font-family: 'Mali', cursive;
+        }
+
+        .font-title {
+            font-family: 'Comfortaa', cursive;
+        }
+
+        /* Lined paper effect for textareas */
+        .lined-textarea {
+            background-attachment: local;
+            background-image: linear-gradient(to bottom, transparent 31px, #d1d5db 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+            padding-top: 4px;
+        }
+
+        /* Paper card shadow and border style */
+        .paper-card {
+            background: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(115, 85, 50, 0.12), 0 8px 10px -6px rgba(115, 85, 50, 0.08);
+            border-radius: 20px;
+        }
+
+        /* Tape styling for sticky note header accents */
+        .tape-pink {
+            background: rgba(244, 114, 182, 0.65);
+            transform: rotate(-3deg);
+        }
+        .tape-purple {
+            background: rgba(192, 132, 252, 0.65);
+            transform: rotate(2deg);
+        }
+
+        /* Emotion card interactive selection */
+        .emotion-radio:checked + .emotion-card {
+            border-color: #f59e0b !important;
+            background-color: #fef3c7 !important;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+        }
+        .emotion-radio:checked + .emotion-card .checkbox-box {
+            background-color: #d97706 !important;
+            border-color: #b45309 !important;
+            color: #ffffff !important;
+        }
+        .emotion-radio:checked + .emotion-card .checkbox-icon {
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12 pt-4 px-2 sm:px-4 md:px-8 text-gray-800">
+
+    <main class="max-w-4xl mx-auto paper-card p-4 sm:p-8 md:p-10 border-4 border-amber-100 relative overflow-hidden mt-2">
+        
+        <!-- Background Decorative Stamps -->
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-amber-100/40 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="relative mb-8">
+            <!-- Red Stamp Top Left -->
+            <div class="absolute -top-3 left-2 sm:left-4 z-10 transform -rotate-12">
+                <div class="border-2 border-red-600 text-red-600 font-black px-3 py-1 rounded-md text-xs sm:text-sm uppercase tracking-wider bg-white/90 shadow-sm">
+                    THỬ THÁCH
+                </div>
+            </div>
+
+            <!-- Top Right Mission Note -->
+            <div class="mt-4 sm:mt-0 sm:absolute sm:top-0 sm:right-0 sm:w-64 bg-amber-50 border border-amber-200 p-3 rounded-xl shadow-md transform sm:rotate-2 z-10 mb-4 sm:mb-0">
+                <div class="absolute -top-3 right-8 text-amber-600 text-lg">📌</div>
+                <h4 class="font-bold text-red-600 text-xs sm:text-sm mb-1">Nhiệm vụ:</h4>
+                <p class="text-xs text-amber-900 leading-snug font-handwriting">
+                    Thám tử hãy nhìn lại hành trình học tập của mình trong 2 năm qua và tìm ra những manh mối quan trọng nhé!
+                </p>
+            </div>
+
+            <!-- Title & Cartoon Illustration Header -->
+            <div class="flex flex-col sm:flex-row items-center gap-4 pt-4 sm:pt-2">
+                <!-- Detective Icon / Avatar -->
+                <div title="Thám tử tư" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-amber-100 border-4 border-amber-300 flex items-center justify-center shadow-inner relative flex-shrink-0">
+                    <span class="text-5xl select-none">🕵️‍♂️</span>
+                    <div class="absolute -bottom-1 -right-1 bg-white p-1 rounded-full shadow text-lg">🔍</div>
+                </div>
+
+                <!-- Main Title -->
+                <div class="text-center sm:text-left flex-1">
+                    <h1 class="text-3xl sm:text-5xl font-black text-amber-950 tracking-wide font-title drop-shadow-sm flex items-center justify-center sm:justify-start gap-2">
+                        THÁM TỬ TƯ <span class="text-2xl sm:text-4xl">🔍</span>
+                    </h1>
+                    
+                    <!-- Banner Ribbon -->
+                    <div class="mt-2 inline-block bg-amber-200 border-2 border-amber-400 px-4 py-1.5 rounded-2xl shadow-sm transform -rotate-1">
+                        <span class="font-extrabold text-amber-900 text-sm sm:text-lg uppercase">
+                            NHÌN LẠI HÀNH TRÌNH <span class="text-red-600 text-base sm:text-xl font-black px-1">2 NĂM HỌC</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Metadata Input Fields -->
+            <div class="mt-6 bg-amber-50/80 border-2 border-dashed border-amber-300 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-around gap-3 sm:gap-6">
+                <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+                    <label for="fullName" class="font-bold text-amber-900 whitespace-nowrap text-sm sm:text-base">Tên:</label>
+                    <input type="text" id="fullName" placeholder="Nhập họ và tên..." class="w-full bg-transparent border-b-2 border-amber-400 focus:border-amber-600 focus:outline-none px-2 py-1 font-handwriting text-amber-950 font-bold text-base sm:text-lg">
+                </div>
+                <div class="flex items-center gap-2 w-36 sm:w-44">
+                    <label for="className" class="font-bold text-amber-900 whitespace-nowrap text-sm sm:text-base">Lớp:</label>
+                    <input type="text" id="className" placeholder="Ví dụ: 10A1" class="w-full bg-transparent border-b-2 border-amber-400 focus:border-amber-600 focus:outline-none px-2 py-1 font-handwriting text-amber-950 font-bold text-base sm:text-lg">
+                </div>
+                <div class="flex items-center gap-2 w-36 sm:w-44">
+                    <label for="groupName" class="font-bold text-amber-900 whitespace-nowrap text-sm sm:text-base">Nhóm:</label>
+                    <input type="text" id="groupName" placeholder="Nhóm 01" class="w-full bg-transparent border-b-2 border-amber-400 focus:border-amber-600 focus:outline-none px-2 py-1 font-handwriting text-amber-950 font-bold text-base sm:text-lg">
+                </div>
+            </div>
+        </div>
+
+        <!-- FORM CONTENT AREA -->
+        <form id="worksheetForm" onsubmit="event.preventDefault();" class="space-y-8">
+
+            <div class="border-2 border-amber-400/80 rounded-2xl p-4 sm:p-6 bg-amber-50/20 relative shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-500 text-white font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-md flex-shrink-0">
+                            01
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-black text-amber-900 flex items-center gap-2">
+                                TÔI ĐÃ HỌC ĐƯỢC GÌ? <span class="text-xl">💡</span>
+                            </h2>
+                            <p class="text-xs sm:text-sm text-gray-600 font-medium">
+                                Những kiến thức, kỹ năng, phương pháp học tập hoặc những điều mới mà em đã học được trong 2 năm qua.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="relative sm:max-w-xs bg-red-100/90 border border-red-200 rounded-lg p-2.5 text-xs text-red-950 shadow-sm flex-shrink-0">
+                        <div class="absolute -top-2 left-6 w-12 h-3 tape-pink rounded-sm"></div>
+                        <p class="font-medium pt-1">
+                            <span class="font-bold">Gợi ý:</span> có thể ghi theo các lĩnh vực: kiến thức – kỹ năng – thái độ – thói quen học tập
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative mt-2">
+                    <textarea id="section1" rows="5" placeholder="Nhập câu trả lời của em tại đây..." class="w-full lined-textarea bg-amber-50/40 rounded-xl p-3 text-gray-800 font-handwriting text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-amber-400 border border-amber-200/60 resize-y"></textarea>
+                    
+                    <div class="absolute bottom-2 right-2 bg-amber-100 border-2 border-amber-400 rounded-lg px-2 py-1 text-[10px] font-black text-amber-800 shadow-sm flex items-center gap-1 opacity-80 pointer-events-none">
+                        📁 EVIDENCE
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-2 border-purple-300 rounded-2xl p-4 sm:p-6 bg-purple-50/20 relative shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-purple-600 text-white font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-md flex-shrink-0">
+                            02
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-black text-purple-950 flex items-center gap-2">
+                                TÔI CẦN CẢI THIỆN GÌ? <span class="text-xl">🎯</span>
+                            </h2>
+                            <p class="text-xs sm:text-sm text-gray-600 font-medium">
+                                Những kiến thức, kỹ năng, phương pháp học tập hoặc thói quen mà em còn hạn chế và cần rèn luyện thêm.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="relative sm:max-w-xs bg-purple-100/90 border border-purple-200 rounded-lg p-2.5 text-xs text-purple-950 shadow-sm flex-shrink-0">
+                        <div class="absolute -top-2 left-6 w-12 h-3 tape-purple rounded-sm"></div>
+                        <p class="font-medium pt-1">
+                            <span class="font-bold">Gợi ý:</span> xác định điều cụ thể, ví dụ: kỹ năng trình bày, quản lý thời gian, đọc tài liệu, ...
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative mt-2">
+                    <textarea id="section2" rows="4" placeholder="Nhập những điểm em cần rèn luyện thêm..." class="w-full lined-textarea bg-purple-50/30 rounded-xl p-3 text-gray-800 font-handwriting text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-purple-400 border border-purple-200/60 resize-y"></textarea>
+                    
+                    <div class="absolute bottom-2 left-2 bg-purple-100 border border-purple-300 rounded-lg px-2 py-0.5 text-[10px] font-bold text-purple-800 shadow-sm pointer-events-none">
+                        🗺️ MAP
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- SECTION 03: CẢM XÚC CỦA EM -->
+                <div class="border-2 border-blue-300 rounded-2xl p-4 sm:p-5 bg-blue-50/20 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white font-extrabold text-xl flex items-center justify-center shadow-md flex-shrink-0">
+                                03
+                            </div>
+                            <h2 class="text-base sm:text-lg font-black text-blue-950 leading-tight">
+                                CẢM XÚC CỦA EM TRONG HOẠT ĐỘNG NÀY
+                            </h2>
+                        </div>
+
+                        <!-- Emotion Options Grid with Checkboxes -->
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center my-4">
+                            <!-- Option 1 -->
+                            <label class="cursor-pointer group block">
+                                <input type="radio" name="emotion" value="VUI VÀ TỰ HÀO" class="emotion-radio hidden">
+                                <div class="emotion-card p-2 sm:p-3 rounded-2xl border-2 border-gray-200 hover:border-amber-400 hover:bg-amber-50/50 transition flex flex-col items-center justify-between h-full gap-2">
+                                    <span class="text-4xl sm:text-5xl transform group-hover:scale-110 transition duration-200">🥰</span>
+                                    <span class="text-[10px] sm:text-xs font-extrabold text-gray-700 leading-tight">VUI VÀ TỰ HÀO</span>
+                                    <div class="checkbox-box w-6 h-6 rounded-md border-2 border-gray-400 bg-white flex items-center justify-center text-white font-bold text-xs shadow-inner mt-1 transition-all">
+                                        <i class="fa-solid fa-check checkbox-icon opacity-0 transition-opacity"></i>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Option 2 -->
+                            <label class="cursor-pointer group block">
+                                <input type="radio" name="emotion" value="BIẾT ƠN VÀ HÀO HỨNG" class="emotion-radio hidden">
+                                <div class="emotion-card p-2 sm:p-3 rounded-2xl border-2 border-gray-200 hover:border-amber-400 hover:bg-amber-50/50 transition flex flex-col items-center justify-between h-full gap-2">
+                                    <span class="text-4xl sm:text-5xl transform group-hover:scale-110 transition duration-200">🤩</span>
+                                    <span class="text-[10px] sm:text-xs font-extrabold text-gray-700 leading-tight">BIẾT ƠN VÀ HÀO HỨNG</span>
+                                    <div class="checkbox-box w-6 h-6 rounded-md border-2 border-gray-400 bg-white flex items-center justify-center text-white font-bold text-xs shadow-inner mt-1 transition-all">
+                                        <i class="fa-solid fa-check checkbox-icon opacity-0 transition-opacity"></i>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Option 3 -->
+                            <label class="cursor-pointer group block">
+                                <input type="radio" name="emotion" value="NHẬN RA MÌNH CẦN CỐ GẮNG HƠN" class="emotion-radio hidden">
+                                <div class="emotion-card p-2 sm:p-3 rounded-2xl border-2 border-gray-200 hover:border-amber-400 hover:bg-amber-50/50 transition flex flex-col items-center justify-between h-full gap-2">
+                                    <span class="text-4xl sm:text-5xl transform group-hover:scale-110 transition duration-200">🤔</span>
+                                    <span class="text-[10px] sm:text-xs font-extrabold text-gray-700 leading-tight">NHẬN RA MÌNH CẦN CỐ GẮNG HƠN</span>
+                                    <div class="checkbox-box w-6 h-6 rounded-md border-2 border-gray-400 bg-white flex items-center justify-center text-white font-bold text-xs shadow-inner mt-1 transition-all">
+                                        <i class="fa-solid fa-check checkbox-icon opacity-0 transition-opacity"></i>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mt-2 pt-2 border-t border-blue-200/60 flex items-center gap-2">
+                        <label for="otherEmotion" class="text-xs font-bold text-blue-900 whitespace-nowrap">Cảm xúc khác của em:</label>
+                        <input type="text" id="otherEmotion" placeholder="Gõ câu trả lời..." class="w-full bg-transparent border-b border-blue-400 focus:outline-none text-xs font-handwriting px-1 py-0.5 text-blue-950">
+                    </div>
+                </div>
+
+                <!-- SECTION 04: CÂU HỎI MỞ RỘNG -->
+                <div class="border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 bg-emerald-50/20 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white font-extrabold text-xl flex items-center justify-center shadow-md flex-shrink-0">
+                                04
+                            </div>
+                            <h2 class="text-base sm:text-lg font-black text-emerald-950 flex items-center gap-1.5 leading-tight">
+                                CÂU HỎI MỞ RỘNG <span class="text-lg">💬</span>
+                            </h2>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-gray-700 font-semibold mb-3">
+                            Nếu được quay lại năm nhất, em sẽ khuyên “phiên bản năm nhất” của mình điều gì?
+                        </p>
+
+                        <textarea id="section4" rows="4" placeholder="Lời khuyên dành cho chính mình..." class="w-full lined-textarea bg-emerald-50/30 rounded-xl p-3 text-gray-800 font-handwriting text-base focus:outline-none focus:ring-2 focus:ring-emerald-400 border border-emerald-200/60 resize-y"></textarea>
+                    </div>
+
+                    <div class="text-right text-xs text-emerald-700 font-bold mt-1">
+                        ✏️ Lời nhắn nhủ tương lai
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-amber-200/80 flex items-center justify-center sm:justify-end">
+                <button type="button" onclick="submitWorksheet()" id="submitBtn" class="w-full sm:w-auto px-10 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-base font-extrabold shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-paper-plane"></i> NỘP BÀI
+                </button>
+            </div>
+
+        </form>
+    </main>
+
+    <script>
+        // =========================================================================
+        // DÒNG NÀY: DÁN LINK GOOGLE APPS SCRIPT WEB APP CỦA THẦY/CÔ VÀO DƯỚI ĐÂY
+        // =========================================================================
+        const GOOGLE_SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxWf9h6132Mie9UYDFBVUmsO8oYYBoh-5Yw3vlq6NbBYE4CLLnn2yNFSeh5ICEh28D-zg/exec';
+        // =========================================================================
+
+        function getFormData() {
+            const emotionEl = document.querySelector('input[name="emotion"]:checked');
+            return {
+                fullName: document.getElementById('fullName').value.trim(),
+                className: document.getElementById('className').value.trim(),
+                groupName: document.getElementById('groupName').value.trim(),
+                section1: document.getElementById('section1').value.trim(),
+                section2: document.getElementById('section2').value.trim(),
+                emotion: emotionEl ? emotionEl.value : '',
+                otherEmotion: document.getElementById('otherEmotion').value.trim(),
+                section4: document.getElementById('section4').value.trim(),
+                timestamp: new Date().toLocaleString('vi-VN')
+            };
+        }
+
+        async function submitWorksheet() {
+            const data = getFormData();
+
+            // Validation check
+            if (!data.fullName || !data.className) {
+                showToast('⚠️ Vui lòng điền Họ tên và Lớp trước khi nộp bài!', 'warning');
+                document.getElementById('fullName').focus();
+                return;
+            }
+
+            if (!GOOGLE_SHEET_WEB_APP_URL || GOOGLE_SHEET_WEB_APP_URL === 'DÁN_LINK_WEB_APP_CỦA_THẦY_CÔ_VÀO_ĐÂY') {
+                showToast('⚠️ Thầy/cô chưa dán link Google Sheet vào file index.html!', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Đang nộp...`;
+
+            try {
+                // Send request to Google Apps Script
+                await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                showToast('🎉 Nộp bài thành công! Kết quả đã được chuyển tới Google Sheet.', 'success');
+            } catch (error) {
+                console.error("Lỗi nộp bài:", error);
+                showToast('❌ Không thể gửi bài. Vui lòng kiểm tra lại kết nối mạng!', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-xl text-sm font-bold flex items-center gap-2 transform transition-all duration-300 translate-y-10 opacity-0 ${
+                type === 'warning' ? 'bg-amber-500 text-white' :
+                type === 'error' ? 'bg-red-600 text-white' :
+                type === 'success' ? 'bg-emerald-600 text-white' :
+                'bg-slate-800 text-white'
+            }`;
+            toast.innerText = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
